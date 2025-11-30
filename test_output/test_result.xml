@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+	<testsuite name="my_app.tests.test_create_player.CreatePlayerTestCase-20251130200919" tests="15" file="my_app/tests/test_create_player.py" time="0.025" timestamp="2025-11-30T20:09:19" failures="0" errors="0" skipped="0">
+		<testcase classname="my_app.tests.test_create_player.CreatePlayerTestCase" name="test_blank_name" time="0.006" timestamp="2025-11-30T20:09:19" file="my_app\tests\test_create_player.py" line="80"/>
+		<testcase classname="my_app.tests.test_create_player.CreatePlayerTestCase" name="test_create_player_success" time="0.003" timestamp="2025-11-30T20:09:19" file="my_app\tests\test_create_player.py" line="28"/>
+		<testcase classname="my_app.tests.test_create_player.CreatePlayerTestCase" name="test_duplicate_skills" time="0.001" timestamp="2025-11-30T20:09:19" file="my_app\tests\test_create_player.py" line="175"/>
+		<testcase classname="my_app.tests.test_create_player.CreatePlayerTestCase" name="test_empty_player_skills" time="0.001" timestamp="2025-11-30T20:09:19" file="my_app\tests\test_create_player.py" line="100"/>
+		<testcase classname="my_app.tests.test_create_player.CreatePlayerTestCase" name="test_invalid_position" time="0.001" timestamp="2025-11-30T20:09:19" file="my_app\tests\test_create_player.py" line="49"/>
+		<testcase classname="my_app.tests.test_create_player.CreatePlayerTestCase" name="test_invalid_skill_name" time="0.001" timestamp="2025-11-30T20:09:19" file="my_app\tests\test_create_player.py" line="132"/>
+		<testcase classname="my_app.tests.test_create_player.CreatePlayerTestCase" name="test_invalid_value_type" time="0.001" timestamp="2025-11-30T20:09:19" file="my_app\tests\test_create_player.py" line="152"/>
+		<testcase classname="my_app.tests.test_create_player.CreatePlayerTestCase" name="test_missing_name" time="0.001" timestamp="2025-11-30T20:09:19" file="my_app\tests\test_create_player.py" line="71"/>
+		<testcase classname="my_app.tests.test_create_player.CreatePlayerTestCase" name="test_missing_player_skills" time="0.002" timestamp="2025-11-30T20:09:19" file="my_app\tests\test_create_player.py" line="92"/>
+		<testcase classname="my_app.tests.test_create_player.CreatePlayerTestCase" name="test_missing_position" time="0.002" timestamp="2025-11-30T20:09:19" file="my_app\tests\test_create_player.py" line="60"/>
+		<testcase classname="my_app.tests.test_create_player.CreatePlayerTestCase" name="test_missing_skill_field" time="0.001" timestamp="2025-11-30T20:09:19" file="my_app\tests\test_create_player.py" line="122"/>
+		<testcase classname="my_app.tests.test_create_player.CreatePlayerTestCase" name="test_missing_value_field" time="0.001" timestamp="2025-11-30T20:09:19" file="my_app\tests\test_create_player.py" line="142"/>
+		<testcase classname="my_app.tests.test_create_player.CreatePlayerTestCase" name="test_only_first_error_returned" time="0.001" timestamp="2025-11-30T20:09:19" file="my_app\tests\test_create_player.py" line="191"/>
+		<testcase classname="my_app.tests.test_create_player.CreatePlayerTestCase" name="test_skill_entry_not_a_dict" time="0.002" timestamp="2025-11-30T20:09:19" file="my_app\tests\test_create_player.py" line="109"/>
+		<testcase classname="my_app.tests.test_create_player.CreatePlayerTestCase" name="test_value_out_of_range" time="0.001" timestamp="2025-11-30T20:09:19" file="my_app\tests\test_create_player.py" line="162"/>
+	</testsuite>
+	<testsuite name="my_app.tests.test_delete_player.DeletePlayerTestCase-20251130200919" tests="4" file="my_app/tests/test_delete_player.py" time="0.010" timestamp="2025-11-30T20:09:19" failures="0" errors="0" skipped="0">
+		<testcase classname="my_app.tests.test_delete_player.DeletePlayerTestCase" name="test_delete_non_existing_player_returns_404" time="0.002" timestamp="2025-11-30T20:09:19" file="my_app\tests\test_delete_player.py" line="59"/>
+		<testcase classname="my_app.tests.test_delete_player.DeletePlayerTestCase" name="test_delete_player_success_returns_204_and_removes_player" time="0.004" timestamp="2025-11-30T20:09:19" file="my_app\tests\test_delete_player.py" line="74"/>
+		<testcase classname="my_app.tests.test_delete_player.DeletePlayerTestCase" name="test_delete_with_invalid_token_returns_401" time="0.002" timestamp="2025-11-30T20:09:19" file="my_app\tests\test_delete_player.py" line="43"/>
+		<testcase classname="my_app.tests.test_delete_player.DeletePlayerTestCase" name="test_delete_without_authorization_header_returns_401" time="0.002" timestamp="2025-11-30T20:09:19" file="my_app\tests\test_delete_player.py" line="31"/>
+	</testsuite>
+	<testsuite name="my_app.tests.test_list_player.ListPlayersTestCase-20251130200919" tests="4" file="my_app/tests/test_list_player.py" time="0.010" timestamp="2025-11-30T20:09:19" failures="0" errors="0" skipped="0">
+		<testcase classname="my_app.tests.test_list_player.ListPlayersTestCase" name="test_list_empty_returns_empty_array" time="0.001" timestamp="2025-11-30T20:09:19" file="my_app\tests\test_list_player.py" line="27"/>
+		<testcase classname="my_app.tests.test_list_player.ListPlayersTestCase" name="test_list_multiple_players" time="0.003" timestamp="2025-11-30T20:09:19" file="my_app\tests\test_list_player.py" line="60"/>
+		<testcase classname="my_app.tests.test_list_player.ListPlayersTestCase" name="test_list_returns_correct_fields" time="0.003" timestamp="2025-11-30T20:09:19" file="my_app\tests\test_list_player.py" line="90"/>
+		<testcase classname="my_app.tests.test_list_player.ListPlayersTestCase" name="test_list_single_player" time="0.003" timestamp="2025-11-30T20:09:19" file="my_app\tests\test_list_player.py" line="36"/>
+	</testsuite>
+	<testsuite name="my_app.tests.test_process_team.ProcessTeamTestCase-20251130200919" tests="12" file="my_app/tests/test_process_team.py" time="0.037" timestamp="2025-11-30T20:09:19" failures="0" errors="0" skipped="0">
+		<testcase classname="my_app.tests.test_process_team.ProcessTeamTestCase" name="test_body_must_be_non_empty_list" time="0.002" timestamp="2025-11-30T20:09:19" file="my_app\tests\test_process_team.py" line="27"/>
+		<testcase classname="my_app.tests.test_process_team.ProcessTeamTestCase" name="test_duplicate_position_mainskill_combination_not_allowed" time="0.001" timestamp="2025-11-30T20:09:19" file="my_app\tests\test_process_team.py" line="87"/>
+		<testcase classname="my_app.tests.test_process_team.ProcessTeamTestCase" name="test_fallback_to_highest_any_skill_when_main_skill_absent" time="0.005" timestamp="2025-11-30T20:09:19" file="my_app\tests\test_process_team.py" line="168"/>
+		<testcase classname="my_app.tests.test_process_team.ProcessTeamTestCase" name="test_insufficient_players_for_position_returns_error" time="0.004" timestamp="2025-11-30T20:09:19" file="my_app\tests\test_process_team.py" line="108"/>
+		<testcase classname="my_app.tests.test_process_team.ProcessTeamTestCase" name="test_invalid_main_skill_in_requirement" time="0.002" timestamp="2025-11-30T20:09:19" file="my_app\tests\test_process_team.py" line="61"/>
+		<testcase classname="my_app.tests.test_process_team.ProcessTeamTestCase" name="test_invalid_number_of_players_in_requirement" time="0.001" timestamp="2025-11-30T20:09:19" file="my_app\tests\test_process_team.py" line="74"/>
+		<testcase classname="my_app.tests.test_process_team.ProcessTeamTestCase" name="test_invalid_position_in_requirement" time="0.001" timestamp="2025-11-30T20:09:19" file="my_app\tests\test_process_team.py" line="48"/>
+		<testcase classname="my_app.tests.test_process_team.ProcessTeamTestCase" name="test_requirement_must_be_object" time="0.001" timestamp="2025-11-30T20:09:19" file="my_app\tests\test_process_team.py" line="41"/>
+		<testcase classname="my_app.tests.test_process_team.ProcessTeamTestCase" name="test_same_main_skill_for_different_positions_is_allowed" time="0.006" timestamp="2025-11-30T20:09:19" file="my_app\tests\test_process_team.py" line="274"/>
+		<testcase classname="my_app.tests.test_process_team.ProcessTeamTestCase" name="test_same_player_is_not_reused_for_different_requirements" time="0.006" timestamp="2025-11-30T20:09:19" file="my_app\tests\test_process_team.py" line="237"/>
+		<testcase classname="my_app.tests.test_process_team.ProcessTeamTestCase" name="test_selects_highest_player_by_main_skill" time="0.004" timestamp="2025-11-30T20:09:19" file="my_app\tests\test_process_team.py" line="140"/>
+		<testcase classname="my_app.tests.test_process_team.ProcessTeamTestCase" name="test_uses_main_skill_then_fallback_to_fill_slots" time="0.004" timestamp="2025-11-30T20:09:19" file="my_app\tests\test_process_team.py" line="208"/>
+	</testsuite>
+	<testsuite name="my_app.tests.test_update_player.UpdatePlayerTestCase-20251130200919" tests="16" file="my_app/tests/test_update_player.py" time="0.032" timestamp="2025-11-30T20:09:19" failures="0" errors="0" skipped="0">
+		<testcase classname="my_app.tests.test_update_player.UpdatePlayerTestCase" name="test_blank_name" time="0.002" timestamp="2025-11-30T20:09:19" file="my_app\tests\test_update_player.py" line="105"/>
+		<testcase classname="my_app.tests.test_update_player.UpdatePlayerTestCase" name="test_duplicate_skills" time="0.002" timestamp="2025-11-30T20:09:19" file="my_app\tests\test_update_player.py" line="213"/>
+		<testcase classname="my_app.tests.test_update_player.UpdatePlayerTestCase" name="test_empty_player_skills" time="0.002" timestamp="2025-11-30T20:09:19" file="my_app\tests\test_update_player.py" line="129"/>
+		<testcase classname="my_app.tests.test_update_player.UpdatePlayerTestCase" name="test_invalid_position" time="0.002" timestamp="2025-11-30T20:09:19" file="my_app\tests\test_update_player.py" line="71"/>
+		<testcase classname="my_app.tests.test_update_player.UpdatePlayerTestCase" name="test_invalid_skill_name" time="0.001" timestamp="2025-11-30T20:09:19" file="my_app\tests\test_update_player.py" line="165"/>
+		<testcase classname="my_app.tests.test_update_player.UpdatePlayerTestCase" name="test_invalid_value_type" time="0.002" timestamp="2025-11-30T20:09:19" file="my_app\tests\test_update_player.py" line="187"/>
+		<testcase classname="my_app.tests.test_update_player.UpdatePlayerTestCase" name="test_missing_name" time="0.002" timestamp="2025-11-30T20:09:19" file="my_app\tests\test_update_player.py" line="95"/>
+		<testcase classname="my_app.tests.test_update_player.UpdatePlayerTestCase" name="test_missing_player_skills" time="0.001" timestamp="2025-11-30T20:09:19" file="my_app\tests\test_update_player.py" line="119"/>
+		<testcase classname="my_app.tests.test_update_player.UpdatePlayerTestCase" name="test_missing_position" time="0.002" timestamp="2025-11-30T20:09:19" file="my_app\tests\test_update_player.py" line="82"/>
+		<testcase classname="my_app.tests.test_update_player.UpdatePlayerTestCase" name="test_missing_skill_field" time="0.002" timestamp="2025-11-30T20:09:19" file="my_app\tests\test_update_player.py" line="154"/>
+		<testcase classname="my_app.tests.test_update_player.UpdatePlayerTestCase" name="test_missing_value_field" time="0.002" timestamp="2025-11-30T20:09:19" file="my_app\tests\test_update_player.py" line="176"/>
+		<testcase classname="my_app.tests.test_update_player.UpdatePlayerTestCase" name="test_only_first_error_returned" time="0.002" timestamp="2025-11-30T20:09:19" file="my_app\tests\test_update_player.py" line="230"/>
+		<testcase classname="my_app.tests.test_update_player.UpdatePlayerTestCase" name="test_skill_entry_not_a_dict" time="0.002" timestamp="2025-11-30T20:09:19" file="my_app\tests\test_update_player.py" line="140"/>
+		<testcase classname="my_app.tests.test_update_player.UpdatePlayerTestCase" name="test_update_non_existing_player" time="0.002" timestamp="2025-11-30T20:09:19" file="my_app\tests\test_update_player.py" line="57"/>
+		<testcase classname="my_app.tests.test_update_player.UpdatePlayerTestCase" name="test_update_player_success" time="0.004" timestamp="2025-11-30T20:09:19" file="my_app\tests\test_update_player.py" line="31"/>
+		<testcase classname="my_app.tests.test_update_player.UpdatePlayerTestCase" name="test_value_out_of_range" time="0.002" timestamp="2025-11-30T20:09:19" file="my_app\tests\test_update_player.py" line="199"/>
+	</testsuite>
+</testsuites>

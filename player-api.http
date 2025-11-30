@@ -1,0 +1,387 @@
+
+
+########################################################
+## This File is for Rest Client Testing Purpose
+########################################################
+
+@baseUrl = http://localhost:3000/api
+
+########################################################
+## PLAYER - CREATE
+########################################################
+
+### Create Player (defender) - Valid
+POST {{baseUrl}}/player
+Content-Type: application/json
+
+{
+  "name": "Defender bbkj",
+  "position": "defender",
+  "playerSkills": [
+    { "skill": "defense", "value": 75 },
+    { "skill": "strength", "value": 80 }
+  ]
+}
+
+### Create Player (midfielder) - Valid
+POST {{baseUrl}}/player
+Content-Type: application/json
+
+{
+  "name": "Midfielder One",
+  "position": "midfielder",
+  "playerSkills": [
+    { "skill": "attack", "value": 70 },
+    { "skill": "speed", "value": 85 }
+  ]
+}
+
+### Create Player (forward) - Valid
+POST {{baseUrl}}/player
+Content-Type: application/json
+
+{
+  "name": "Forward One",
+  "position": "forward",
+  "playerSkills": [
+    { "skill": "attack", "value": 90 },
+    { "skill": "speed", "value": 88 },
+    { "skill": "stamina", "value": 70 }
+  ]
+}
+
+### Create Player - Invalid Position
+POST {{baseUrl}}/player
+Content-Type: application/json
+
+{
+  "name": "Bad Position",
+  "position": "goalkeeper",
+  "playerSkills": [
+    { "skill": "speed", "value": 50 }
+  ]
+}
+
+### Create Player - Invalid Skill Name
+POST {{baseUrl}}/player
+Content-Type: application/json
+
+{
+  "name": "Bad Skill",
+  "position": "defender",
+  "playerSkills": [
+    { "skill": "magic", "value": 40 }
+  ]
+}
+
+### Create Player - Invalid Skill Value (Out of Range)
+POST {{baseUrl}}/player
+Content-Type: application/json
+
+{
+  "name": "Bad Value",
+  "position": "midfielder",
+  "playerSkills": [
+    { "skill": "speed", "value": 200 }
+  ]
+}
+
+### Create Player - Duplicate Skills
+POST {{baseUrl}}/player
+Content-Type: application/json
+
+{
+  "name": "Dup Skills",
+  "position": "forward",
+  "playerSkills": [
+    { "skill": "speed", "value": 60 },
+    { "skill": "speed", "value": 80 }
+  ]
+}
+
+### Create Player - Missing Name
+POST {{baseUrl}}/player
+Content-Type: application/json
+
+{
+  "position": "defender",
+  "playerSkills": [
+    { "skill": "defense", "value": 60 }
+  ]
+}
+
+### Create Player - Missing playerSkills
+POST {{baseUrl}}/player
+Content-Type: application/json
+
+{
+  "name": "No Skills",
+  "position": "midfielder"
+}
+
+### Create Player - Empty playerSkills Array
+POST {{baseUrl}}/player
+Content-Type: application/json
+
+{
+  "name": "Empty Skills",
+  "position": "forward",
+  "playerSkills": []
+}
+
+### Create Player - Skill Entry Not Object
+POST {{baseUrl}}/player
+Content-Type: application/json
+
+{
+  "name": "Weird Skills",
+  "position": "defender",
+  "playerSkills": [
+    "not an object"
+  ]
+}
+
+########################################################
+## PLAYER - UPDATE
+########################################################
+
+### Update Player (midfielder) - Valid (id=1)
+PUT {{baseUrl}}/player/1
+Content-Type: application/json
+
+{
+  "name": "Updated Midfielder",
+  "position": "midfielder",
+  "playerSkills": [
+    { "skill": "attack", "value": 80 },
+    { "skill": "speed", "value": 92 }
+  ]
+}
+
+### Update Player (defender) - Valid (id=2)
+PUT {{baseUrl}}/player/2
+Content-Type: application/json
+
+{
+  "name": "Updated Defender",
+  "position": "defender",
+  "playerSkills": [
+    { "skill": "defense", "value": 90 },
+    { "skill": "strength", "value": 85 }
+  ]
+}
+
+### Update Player (forward) - Valid (id=3)
+PUT {{baseUrl}}/player/3
+Content-Type: application/json
+
+{
+  "name": "Updated Forward",
+  "position": "forward",
+  "playerSkills": [
+    { "skill": "attack", "value": 95 },
+    { "skill": "speed", "value": 93 },
+    { "skill": "stamina", "value": 85 }
+  ]
+}
+
+### Update Player - Invalid Position
+PUT {{baseUrl}}/player/1
+Content-Type: application/json
+
+{
+  "name": "Bad Update",
+  "position": "goalkeeper",
+  "playerSkills": [
+    { "skill": "speed", "value": 60 }
+  ]
+}
+
+### Update Player - Invalid Skill Name
+PUT {{baseUrl}}/player/1
+Content-Type: application/json
+
+{
+  "name": "Bad Skill Update",
+  "position": "defender",
+  "playerSkills": [
+    { "skill": "magic", "value": 60 }
+  ]
+}
+
+### Update Player - Duplicate Skills
+PUT {{baseUrl}}/player/1
+Content-Type: application/json
+
+{
+  "name": "Dup Update",
+  "position": "midfielder",
+  "playerSkills": [
+    { "skill": "speed", "value": 60 },
+    { "skill": "speed", "value": 80 }
+  ]
+}
+
+### Update Player - Not Found (id=9999)
+PUT {{baseUrl}}/player/9999
+Content-Type: application/json
+
+{
+  "name": "Someone",
+  "position": "forward",
+  "playerSkills": [
+    { "skill": "speed", "value": 50 }
+  ]
+}
+
+########################################################
+## PLAYER - DELETE
+########################################################
+
+### Delete Player - Success (id=1, correct token)
+DELETE {{baseUrl}}/player/1
+Authorization: Bearer SkFabTZibXE1aE14ckpQUUxHc2dnQ2RzdlFRTTM2NFE2cGI4d3RQNjZmdEFITmdBQkE=
+
+### Delete Player - Missing Token (Unauthorized)
+DELETE {{baseUrl}}/player/1
+
+### Delete Player - Invalid Token (Unauthorized)
+DELETE {{baseUrl}}/player/1
+Authorization: Bearer WRONGTOKEN
+
+### Delete Player - Not Found (id=9999)
+DELETE {{baseUrl}}/player/9999
+Authorization: Bearer SkFabTZibXE1aE14ckpQUUxHc2dnQ2RzdlFRTTM2NFE2cGI4d3RQNjZmdEFITmdBQkE=
+
+########################################################
+## PLAYER - LIST
+########################################################
+
+### List Players - All
+GET {{baseUrl}}/player
+
+########################################################
+## TEAM - PROCESS
+########################################################
+
+### Team Process - Valid (Multiple Requirements)
+POST {{baseUrl}}/team/process
+Content-Type: application/json
+
+[
+  {
+    "position": "midfielder",
+    "mainSkill": "speed",
+    "numberOfPlayers": 1
+  },
+  {
+    "position": "defender",
+    "mainSkill": "strength",
+    "numberOfPlayers": 2
+  }
+]
+
+### Team Process - All Valid Position/MainSkill Combos (3 x 5)
+POST {{baseUrl}}/team/process
+Content-Type: application/json
+
+[
+  { "position": "defender", "mainSkill": "defense",  "numberOfPlayers": 1 },
+  { "position": "defender", "mainSkill": "attack",   "numberOfPlayers": 1 },
+  { "position": "defender", "mainSkill": "speed",    "numberOfPlayers": 1 },
+  { "position": "defender", "mainSkill": "strength", "numberOfPlayers": 1 },
+  { "position": "defender", "mainSkill": "stamina",  "numberOfPlayers": 1 },
+
+  { "position": "midfielder", "mainSkill": "defense",  "numberOfPlayers": 1 },
+  { "position": "midfielder", "mainSkill": "attack",   "numberOfPlayers": 1 },
+  { "position": "midfielder", "mainSkill": "speed",    "numberOfPlayers": 1 },
+  { "position": "midfielder", "mainSkill": "strength", "numberOfPlayers": 1 },
+  { "position": "midfielder", "mainSkill": "stamina",  "numberOfPlayers": 1 },
+
+  { "position": "forward", "mainSkill": "defense",  "numberOfPlayers": 1 },
+  { "position": "forward", "mainSkill": "attack",   "numberOfPlayers": 1 },
+  { "position": "forward", "mainSkill": "speed",    "numberOfPlayers": 1 },
+  { "position": "forward", "mainSkill": "strength", "numberOfPlayers": 1 },
+  { "position": "forward", "mainSkill": "stamina",  "numberOfPlayers": 1 }
+]
+
+### Team Process - Invalid Position
+POST {{baseUrl}}/team/process
+Content-Type: application/json
+
+[
+  {
+    "position": "goalkeeper",
+    "mainSkill": "speed",
+    "numberOfPlayers": 1
+  }
+]
+
+### Team Process - Invalid mainSkill
+POST {{baseUrl}}/team/process
+Content-Type: application/json
+
+[
+  {
+    "position": "defender",
+    "mainSkill": "magic",
+    "numberOfPlayers": 1
+  }
+]
+
+### Team Process - Invalid numberOfPlayers (0)
+POST {{baseUrl}}/team/process
+Content-Type: application/json
+
+[
+  {
+    "position": "defender",
+    "mainSkill": "speed",
+    "numberOfPlayers": 0
+  }
+]
+
+### Team Process - Duplicate (position, mainSkill) Combination
+POST {{baseUrl}}/team/process
+Content-Type: application/json
+
+[
+  {
+    "position": "defender",
+    "mainSkill": "speed",
+    "numberOfPlayers": 1
+  },
+  {
+    "position": "defender",
+    "mainSkill": "speed",
+    "numberOfPlayers": 2
+  }
+]
+
+### Team Process - Body Not List
+POST {{baseUrl}}/team/process
+Content-Type: application/json
+
+{
+  "position": "defender",
+  "mainSkill": "speed",
+  "numberOfPlayers": 1
+}
+
+### Team Process - Empty List Body
+POST {{baseUrl}}/team/process
+Content-Type: application/json
+
+[]
+
+### Team Process - Insufficient Players Example
+POST {{baseUrl}}/team/process
+Content-Type: application/json
+
+[
+  {
+    "position": "defender",
+    "mainSkill": "speed",
+    "numberOfPlayers": 3
+  }
+]
